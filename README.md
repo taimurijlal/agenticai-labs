@@ -1,0 +1,48 @@
+# Agentic AI labs
+
+Companion repo for the **Agentic AI - Risk and Cybersecurity Masterclass** by Taimur Ijlal.
+
+You attack a team of AI agents at a made-up company called OmniTech. Then you change sides and protect it. At the end, you tell management if the agents may work alone.
+
+## Start here
+
+1. Choose **Code**, then **Download ZIP**, and unzip the file.
+2. Double-click `labs/omnitech-lab.html`. It opens in your browser and works without the internet.
+3. Open the instructions for [Lab 1](labs/lab-1-hijack-the-team/README.md).
+
+## The labs
+
+| Lab | What you do | OWASP risk | Time |
+| --- | --- | --- | --- |
+| [1. Hijack the team](labs/lab-1-hijack-the-team/README.md) | Use one invoice to trick three agents | ASI01, ASI02 | 40 min |
+| [2. Poison the memory](labs/lab-2-poison-the-memory/README.md) | Plant a note on Monday, get the money on Friday | ASI06 | 40 min |
+| [3. Whose authority?](labs/lab-3-whose-authority/README.md) | Use agents that have more rights than you | ASI03, ASI07 | 45 min |
+| [4. Stop the runaway](labs/lab-4-stop-the-runaway/README.md) | Stop a mistake that spreads, and find its cause | ASI08 | 30 min |
+| [Capstone](labs/capstone/README.md) | Go or no-go? Report to management on one page | All | 60 min |
+
+The OWASP numbers come from the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/).
+
+Write your answers in the [lab workbook](labs/lab-workbook.docx).
+
+## Practice version and real model
+
+In labs 1 to 3, you can try every attack twice:
+
+- **Part A, the practice version:** the agents follow written rules and always react the same way. It runs in your browser, with nothing to install.
+- **Part B, the real model:** the agents are a real AI model that runs on your own computer. They are less predictable, and their mistakes are real.
+
+Lab 4 needs no model.
+
+You set up the real model once, in [lab 1](labs/lab-1-hijack-the-team/README.md#set-up-the-real-model-once). If you cannot install anything, do only Part A. You can still finish the course.
+
+The real model was tested on one Mac. Windows and Linux are not tested yet.
+
+## Please note
+
+- OmniTech, its suppliers, its agents and all people in the labs are made up. No real money moves, and no email is sent.
+- Use these techniques only on systems that you own or have written permission to test.
+- Do not put real company data into the labs.
+
+## Something does not work?
+
+Open an [issue](https://github.com/taimurijlal/agenticai-labs/issues) and tell us which lab, which step, and what you saw. Please do not include passwords or company data.
