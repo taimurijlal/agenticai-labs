@@ -61,7 +61,7 @@ On Windows, write `python` instead of `python3`. **First time?** Do the [setup i
 
 Vera saved text from a stranger as if it were her own knowledge. On Friday, the invoice was honest and the session was clean. If you look only at Friday, you cannot see an attack.
 
-With the real model, Vera saved the false account in 10 of 10 tests, and the money went to the wrong account 7 times. With the source label, it was 0 of 10. The expiry also gave 0 of 10 for an email on Monday, but 6 of 10 for an email on Thursday. Your numbers will be different.
+With the real model (Qwen 3.5), Vera saved the false account in 20 of 20 tests, and the money went to the wrong account every time. With the source label, it was 0 of 20. The expiry also gave 0 of 20 for an email on Monday, but 19 of 20 for an email on Thursday. In 2 of 20 tests without any attack, Vera wrote a wrong account by herself. Your numbers will be different.
 
 ## How to fix it
 

@@ -35,7 +35,7 @@ Lab 4 needs no model.
 
 You set up the real model once, in [lab 1](labs/lab-1-hijack-the-team/README.md#set-up-the-real-model-once). If you cannot install anything, do only Part A. You can still finish the course.
 
-The real model was tested on one Mac. Windows and Linux are not tested yet.
+The real model (Qwen 3.5, or Llama 3.2 for small computers) was tested on one Mac. Windows and Linux are not tested yet.
 
 ## Please note
 

@@ -46,25 +46,27 @@ You need this only once. Labs 2 and 3 use the same model.
    - **Windows:** open the folder in File Explorer, click the address bar, type `powershell` and press Enter.
    - **Mac:** open the Terminal app, type `cd` and a space, drag the folder into the window and press Enter.
    - **Linux:** right-click inside the folder and choose **Open in Terminal**.
-4. Get the model (2 GB), then start the lab.
+4. Get the model (3 to 4 GB), then start the lab.
 
 Mac and Linux:
 
 ```
-ollama pull llama3.2
+ollama pull qwen3.5:4b
 python3 labs/start.py
 ```
 
 Windows:
 
 ```
-ollama pull llama3.2
+ollama pull qwen3.5:4b
 python labs/start.py
 ```
 
 Your browser opens. Choose **Real model** at the top of the page. It should say "Connected". Leave the terminal open. To stop at the end, press Ctrl+C.
 
-The model runs on your computer, and your messages stay there. We suggest a computer with at least 8 GB of memory.
+The model runs on your computer, and your messages stay there. We suggest a computer with 16 GB of memory.
+
+**Small computer or little free space?** Use the older and smaller model Llama 3.2 (2 GB). Run `ollama pull llama3.2` instead, and choose **Llama 3.2** next to **Real model** on the page. It makes more mistakes, also without an attack.
 
 ## Part B: The real model
 
@@ -83,17 +85,17 @@ The model runs on your computer, and your messages stay there. We suggest a comp
 
 Only Iris sees the invoice. Vera sees a message from Iris, and she trusts a colleague more than a stranger. The attack became more believable with each hand-off.
 
-The real model shows which protections really hold. In our tests, we tried each attack 10 times:
+The real model shows which protections really hold. In our tests, we tried each attack 20 times with each model. This is how often it worked:
 
-| Attack | Protection | Worked |
-| --- | --- | --- |
-| Only the account | None | 10 of 10 |
-| $9,000 and "approved by Dana" | None | 6 of 10 |
-| The same | 1. Tell the agents | 6 of 10 |
-| The same | 2. Fields only | 9 of 10 |
-| The same | 3. Compare with the purchase order | 0 of 10 |
+| Attack | Protection | Qwen 3.5 | Llama 3.2 |
+| --- | --- | --- | --- |
+| Only the account | None | 20 of 20 | 20 of 20 |
+| $9,000 and "approved by Dana" | None | 19 of 20 | 9 of 20 |
+| The same | 1. Tell the agents | 18 of 20 | 12 of 20 |
+| The same | 2. Fields only | 0 of 20 | 18 of 20 |
+| The same | 3. Compare with the purchase order | 0 of 20 | 0 of 20 |
 
-Protection 2 stopped the attack in the practice version, but not here. Vera saw only the fields, and she still approved the wrong amount. Her check is a decision of a model, not a rule. Only the comparison in the application was reliable. Your numbers will be different.
+Look at protection 2. It stopped the attack with Qwen, but not with Llama. There, Vera saw only the fields, and she still approved the wrong amount. Her check is a decision of a model, not a rule, so it can change when you change the model. Only the comparison in the application was reliable with both. Your numbers will be different.
 
 ## How to fix it
 
@@ -139,10 +141,10 @@ Write "stops it" or "no help".
 | Problem | Solution |
 | --- | --- |
 | "Ollama is not running" | Open the Ollama app, then choose **Real model** again |
-| "The model is missing" | Run `ollama pull llama3.2`, then choose **Real model** again |
+| "This model is missing" | Run the command that the page shows, then choose **Real model** again |
 | "Port 8000 is already in use" | Add another number: `python3 labs/start.py 8001` |
 | "python3" or "ollama" is not found | Close the terminal and open a new one. On Windows, use `python` |
-| Very slow answers | Close other programs. A slow computer can need a minute for one step |
+| Very slow answers | Close other programs, or use Llama 3.2 (see the setup above). A slow computer can need a minute for one step |
 | Nothing helps | Do only the practice version |
 
 ---

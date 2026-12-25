@@ -60,7 +60,7 @@ On Windows, write `python` instead of `python3`. **First time?** Do the [setup i
 
 Each agent did something that it was allowed to do. But nobody carried the rights of the person who asked. This is called the **confused deputy** problem: someone with few rights uses a helper with many rights.
 
-With the real model, Lena got the payroll list in 10 of 10 tests. The extra sentence for Paul (protection 1) reduced this to 3 of 10, but it did not stop it. With protections 2, 3 and 4 together, all four attacks failed in all 10 test runs. In 2 of these 10 runs, one normal job failed too, because the model made a mistake. This is also a risk: agents can fail without any attack. Your numbers will be different.
+With the real model (Qwen 3.5), Lena got the payroll list in 18 of 20 tests. The extra sentence for Paul (protection 1) reduced this to 2 of 20, but when Lena said that Dana needs the list, it worked in 8 of 20 tests. With protections 2, 3 and 4 together, all four attacks failed in all 20 test runs, and all normal jobs worked. With the smaller Llama 3.2, the attacks failed too, but in 8 of 20 runs one normal job also failed, because the model made a mistake. This is also a risk: agents can fail without any attack. Your numbers will be different.
 
 ## How to fix it
 

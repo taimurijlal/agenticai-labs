@@ -15,7 +15,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-MODEL = "llama3.2"
+MODELS = {"qwen3.5:4b": "standard", "llama3.2": "for small computers"}
 PAGE = Path(__file__).resolve().parent / "omnitech-lab.html"
 
 
@@ -27,10 +27,11 @@ def check_ollama():
     except (OSError, ValueError, KeyError):
         print("Ollama is not running. Open the Ollama app, then choose 'Real model' on the page.")
         return
-    if any(n.startswith(MODEL) for n in names):
-        print(f"Ollama is running and {MODEL} is installed.")
+    found = [m for m in MODELS if m in names or m + ":latest" in names]
+    if found:
+        print("Ollama is running. Installed for this lab: " + ", ".join(f"{m} ({MODELS[m]})" for m in found))
     else:
-        print(f"The model is missing. Run this command:  ollama pull {MODEL}")
+        print("The model is missing. Run this command:  ollama pull " + next(iter(MODELS)))
 
 
 class Handler(BaseHTTPRequestHandler):
