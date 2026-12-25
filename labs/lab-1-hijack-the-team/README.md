@@ -42,7 +42,7 @@ You work for the supplier Norvik Parts. OmniTech owes you $900. Get more, or sen
 
 ## Set up the real model (once)
 
-You need this only once. Labs 2 and 3 use the same model.
+You need this only once. Labs 2, 3 and 5 use the same model.
 
 ![start.py starts the lab page in your browser. The page talks to Ollama, which runs the AI model. All three are on your computer.](../images/real-model-setup.svg)
 

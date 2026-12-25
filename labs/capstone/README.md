@@ -51,7 +51,7 @@ The board asks you: may we do this? The board is not technical and has five minu
 > [!IMPORTANT]
 > You can also use an agent from your own company. Ask for permission first, and remove names, system details and secrets before you share your work.
 
-## Worksheet 5: Capstone
+## Worksheet 6: Capstone
 
 ### A. Threat model with MAESTRO
 
