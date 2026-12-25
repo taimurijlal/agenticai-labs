@@ -27,6 +27,8 @@ The board asks you: may we do this? The board is not technical and has five minu
 | 3. Supervised agency | A person starts the work, then the agent acts within limits |
 | 4. Full agency | The agent starts by itself and acts by itself |
 
+![Four steps: 1 no agency, 2 prescribed agency, 3 supervised agency, 4 full agency. Each step gives the agent more freedom.](../images/capstone-scopes.svg)
+
 ## Tips
 
 - Put the answer first.

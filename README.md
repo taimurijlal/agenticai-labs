@@ -4,6 +4,8 @@ Companion repo for the **Agentic AI - Risk and Cybersecurity Masterclass** by Ta
 
 You attack a team of AI agents at a made-up company called OmniTech. Then you change sides and protect it. At the end, you tell management if the agents may work alone.
 
+![The OmniTech team: a supplier sends an invoice, Iris reads it, Vera checks it and Paul pays it. Hugo is the help desk agent. Dana from finance and Lena from marketing are people.](labs/images/team.svg)
+
 ## Start here
 
 1. Choose **Code**, then **Download ZIP**, and unzip the file.

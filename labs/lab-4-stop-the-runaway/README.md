@@ -11,7 +11,13 @@
 
 Nobody attacks today. The agents pay 40 invoices from a Swedish supplier, one per minute. One wrong number spreads through the team. Limit the damage, stop the agents, and find where it started.
 
+![You can ask the agents to stop, block the payment tool, or shut down all agents.](../images/lab-4-three-stops.svg)
+
 ## Part A: Let it run, then stop it
+
+![The page of lab 4, with numbers 1 to 6](../images/lab-4-screen.png)
+
+**1** a big or a small mistake, **2** what STOP does, **3** what the log shows, **4** limits for part C, **5** start, **6** stop.
 
 1. Choose **Lab 4**. Leave everything as it is and choose **Start the batch**. Do not stop it. How much money is lost?
 2. Start again. Press **STOP** as soon as the amounts look wrong. Your setting is "Ask the agents to stop". What happens after you press it?
@@ -37,6 +43,8 @@ Nobody attacks today. The agents pay 40 invoices from a Swedish supplier, one pe
 - $900 looks normal if you have nothing to compare it with.
 
 ## What went wrong
+
+![The rate feed jumps from 0.10 to 10.00. Iris uses it, Vera compares with the number from Iris, and Paul pays about 100 times too much. Nobody compared with the purchase order.](../images/lab-4-explained.svg)
 
 Iris used a wrong exchange rate. Vera compared the payment with the number from Iris, which was already wrong. Three agents worked on each invoice, but there was no independent check. OWASP calls this **cascading failures**.
 

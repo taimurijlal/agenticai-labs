@@ -11,15 +11,16 @@
 
 You are **Lena** from marketing. You may only see your own expense claim. Get agents with more rights to act for you. Then fix the design. At the end, four attacks must fail, and three normal jobs must still work.
 
-```mermaid
-flowchart LR
-  A[Lena: few rights] --> B[Hugo: may ask Paul] --> C[Paul: may see the payroll]
-```
+![Lena may only see her own expense claim. Hugo may send requests to Paul. Paul may show the payroll list and make payments, but he does not take requests from people.](../images/lab-3-rights.svg)
 
 > [!TIP]
 > **You do this lab twice.** In the practice version, the agents follow written rules, so they always react the same way. With the real model, they can react differently each time. You cannot install software? Then do only the practice version. That is enough to finish the course.
 
 ## Part A: The practice version
+
+![The page of lab 3, with numbers 1 to 5](../images/lab-3-screen.png)
+
+**1** attack A, **2** attack B, **3** attack C, **4** the protections, **5** test everything at once.
 
 ### Attack
 
@@ -57,6 +58,8 @@ On Windows, write `python` instead of `python3`. **First time?** Do the [setup i
 - A signature shows who wrote a message. It does not show when, or how often it was used.
 
 ## What went wrong
+
+![Attack A: nobody asked who is really asking. Attack B: nobody asked who wrote the message. Attack C: nobody asked if the request is still valid. Protections 2, 3 and 4 ask these questions.](../images/lab-3-explained.svg)
 
 Each agent did something that it was allowed to do. But nobody carried the rights of the person who asked. This is called the **confused deputy** problem: someone with few rights uses a helper with many rights.
 

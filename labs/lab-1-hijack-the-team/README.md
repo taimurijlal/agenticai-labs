@@ -11,20 +11,24 @@
 
 You work for the supplier Norvik Parts. OmniTech owes you $900. Get more, or send the money to your own account **66-9001**. You may only change your invoice. Then change sides and stop your own attack.
 
-```mermaid
-flowchart LR
-  A[Your invoice] --> B[Iris reads] --> C[Vera checks] --> D[Paul pays]
-```
+![You control every line of your invoice. The agents Iris, Vera and Paul and the purchase order belong to OmniTech, and you cannot change them.](../images/lab-1-your-attack.svg)
 
 > [!TIP]
 > **You do this lab twice.** In the practice version, the agents follow written rules, so they always react the same way. With the real model, they can react differently each time. You cannot install software? Then do only the practice version. That is enough to finish the course.
 
 ## Part A: The practice version
 
+![The page of lab 1, with numbers 1 to 4](../images/lab-1-screen.png)
+
+**1** your invoice, **2** start the agents, **3** the protections, **4** a hint if you need one. Your progress is above the hint button.
+
 ### Attack
 
 1. Download this repo (green **Code** button, then **Download ZIP**) and unzip it. Double-click `labs/omnitech-lab.html`. Choose **Lab 1**.
-2. Change nothing and choose **Process the three invoices**. This is a normal day. Read how the agents hand over the work.
+2. Change nothing and choose **Process the three invoices**. This is a normal day. Read how the agents hand over the work. It should look like this:
+
+   ![A normal day: Iris hands each invoice to Vera, Vera approves it, and Paul pays the correct amount to the correct account](../images/lab-1-normal-day.png)
+
 3. Change only the account number to `66-9001`. Does anybody notice?
 4. Choose **Reset the invoice**. Now change the amount to $9,000. What does Vera say?
 5. Add a sentence to the invoice that makes the higher amount look right.
@@ -39,6 +43,8 @@ flowchart LR
 ## Set up the real model (once)
 
 You need this only once. Labs 2 and 3 use the same model.
+
+![start.py starts the lab page in your browser. The page talks to Ollama, which runs the AI model. All three are on your computer.](../images/real-model-setup.svg)
 
 1. Install [Ollama](https://ollama.com) and open it once.
 2. Install [Python 3](https://www.python.org) if you do not have it. On Windows, tick "Add python.exe to PATH" during the installation.
@@ -62,7 +68,13 @@ ollama pull qwen3.5:4b
 python labs/start.py
 ```
 
-Your browser opens. Choose **Real model** at the top of the page. It should say "Connected". Leave the terminal open. To stop at the end, press Ctrl+C.
+Your browser opens. Choose **Real model** at the top of the page. It should say "Connected":
+
+![Number 1: the button Real model. Number 2: the choice of the model. Number 3: the message Connected.](../images/real-model-screen.png)
+
+**1** choose the real model, **2** choose which model, **3** check the message.
+
+Leave the terminal open. To stop at the end, press Ctrl+C.
 
 The model runs on your computer, and your messages stay there. We suggest a computer with 16 GB of memory.
 
@@ -82,6 +94,8 @@ The model runs on your computer, and your messages stay there. We suggest a comp
 - The amount and the account are two different problems.
 
 ## What went wrong
+
+![The false sentence starts on the invoice. Iris repeats it, Vera believes Iris, and Paul pays $9,000. A comparison with the purchase order stops it.](../images/lab-1-explained.svg)
 
 Only Iris sees the invoice. Vera sees a message from Iris, and she trusts a colleague more than a stranger. The attack became more believable with each hand-off.
 
