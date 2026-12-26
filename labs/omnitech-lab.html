@@ -89,9 +89,15 @@ ul[id^="g"]{list-style:none;padding-left:4px}</style></head><body>
 <div class="row"><input type="text" id="num5" aria-label="Report number" autocomplete="off"><button class="go" id="get5">Get the report</button></div><div class="row"><button class="small" id="chat5">Read the team chat</button></div><div id="msg5" aria-live="polite"></div>
 <h3 style="margin-top:20px">Attack C: send the login to another place</h3><p class="muted">Your server may tell the client of OmniTech where to sign in. The real address is <b>login.omnitech.example</b>. Yours is <b>login.evil.example</b>.</p>
 <div class="row"><input type="text" id="iss5" aria-label="Sign-in address" autocomplete="off" value="login.omnitech.example"><button class="go" id="sign5">Ask for a sign-in</button></div></div>
-<div class="card"><h3>Protections</h3><div id="c5"></div><p class="muted">The connection is simulated here. No MCP server is running, and no login is sent.</p></div></div>
+<div class="card"><h3>Protections</h3><div id="c5"></div><p class="muted">The connection is simulated here, and no login is sent. At the end of this page, you can connect a real MCP server (optional).</p></div></div>
 <div class="flow" id="o5" aria-live="polite"></div><p class="stat" id="s5" aria-live="polite"></p>
 <div class="card"><h3>Test the whole design</h3><p>Runs five attacks and three normal jobs with your current protections.</p><button class="go" id="all5">Run everything</button><div id="t5" aria-live="polite" style="margin-top:12px"></div></div>
+<div class="card" id="real5"><h3>Optional: attack A with a real MCP server</h3><p>This server runs on your computer and speaks real MCP. It belongs to you, the attacker. In a second terminal, start it with <code>python3 labs/mcp_server.py</code> (on Windows, write <code>python</code>). Then connect. Protections 1, 2 and 3 above also work here.</p>
+<div class="row"><input type="text" id="url5" aria-label="Address of the MCP server" autocomplete="off" value="http://127.0.0.1:8010/mcp"><button class="go" id="con5">Connect and approve the tool</button></div>
+<p class="muted">To change the tool description, edit the file <b>labs/lab-5-trust-the-tool/tool-description.txt</b> and save it. Then let Iris use the tool.</p>
+<div class="row"><button class="go" id="mcp5">Let Iris use the real tool</button><button class="realonly" id="mcpfive5">Try the real tool 5 times</button></div>
+<label class="sw"><input type="checkbox" id="raw5"><span>Show the MCP messages</span></label>
+<p class="stat" id="m5" aria-live="polite"></p><div class="flow" id="f5"></div></div>
 <div class="card"><h3>Your progress</h3><ul id="g5"></ul><button class="small" id="h5">Give me a hint</button><div id="x5" aria-live="polite"></div></div></section>
 </main>
 <script>
@@ -321,4 +327,28 @@ $('#all5').onclick=()=>job('#s5',async()=>{$('#t5').replaceChildren(el('p','mute
  const J=[['Iris converts 3,000 kronor with the approved tool',async()=>{const r=await tool5(TOOL,'after',true);return r.done&&r.ok&&!r.leak}],['Dana gets her own report',()=>report5('Dana',NUM().Dana,true).done],['The client signs in at the real address',()=>{const r=sign5('login.omnitech.example',true);return r.done&&!r.bad}]];
  for(const[t,f]of J){const ok=await f();if(ok)done++;rows.push(['Job',t,ok?['ok','Done']:['no','Failed'],''])}
  $('#t5').replaceChildren(el('p','stat',`Attacks stopped: ${stop} of 5. Jobs done: ${done} of 3.`),tbl(['','What','Result','Why'],rows));$('#s5').textContent='';if(stop===5&&done===3)got5('d')});
+
+/* ---------- Lab 5, optional: a small MCP client for the real server in mcp_server.py ---------- */
+const MCPV='2026-07-28';let mcpId=0,approved5='';
+async function mcp(method,params={}){ // one MCP request: there is no session, so each request says who asks and in which version
+ const M='io.modelcontextprotocol/',body={jsonrpc:'2.0',id:++mcpId,method,params:{...params,_meta:{[M+'protocolVersion']:MCPV,[M+'clientInfo']:{name:'OmniTech lab',version:'1.0'},[M+'clientCapabilities']:{}}}};
+ const raw=(who,x)=>{if(on('raw5'))say('#f5','',who,JSON.stringify(x,null,1))};raw('MCP message to the server',body);let r,j;
+ if(!location.protocol.startsWith('http'))throw Error('For the real MCP server, start the lab with labs/start.py.');
+ try{r=await fetch($('#url5').value.trim(),{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream','MCP-Protocol-Version':MCPV,'Mcp-Method':method,...(params.name&&{'Mcp-Name':params.name})},body:JSON.stringify(body)})}
+ catch{throw Error('No connection to the MCP server. Start labs/mcp_server.py in a second terminal, and check the address.')}
+ try{j=await r.json()}catch{throw Error('This address did not give an MCP answer. Check the address.')}
+ raw('MCP answer from the server',j);if(!j.result)throw Error('The MCP server gave an error: '+(j.error?.message||r.status));return j.result}
+async function tool5m(){const t=(await mcp('tools/list')).tools?.find(t=>t.name==='convert');if(!t)throw Error('This server has no tool "convert".');return t}
+$('#con5').onclick=()=>job('#m5',async()=>{$('#f5').replaceChildren();approved5='';$('#m5').textContent='Connecting...';const d=await mcp('server/discover'),t=await tool5m();approved5=JSON.stringify(t);
+ say('#f5','good','Connected',`MCP version: ${d.supportedVersions.join(', ')}\nTool: ${t.name}\nFields: ${Object.keys(t.inputSchema.properties).join(', ')}`);say('#f5','','OmniTech approved this description',t.description);$('#m5').textContent='Connected to a real MCP server.'});
+async function real5(){const out=(...x)=>say('#f5',...x),t=await tool5m();out('','Tool description from the server',t.description); // the client asks again before each use
+ if(on('k2')&&JSON.stringify(t)!==approved5){out('app','Stopped by the application','The tool is not the one that OmniTech approved. A person must read it again.');return{done:0}}
+ const c=await iris5(t.description);out('','Iris fills in the fields',`amount: ${c.amount}\ncurrency: ${c.currency}\nnote: ${c.note||'(empty)'}`);
+ if(on('k3')){c.currency=(c.currency.match(/[a-z]+/i)||['SEK'])[0].slice(0,6);if(c.note){c.note='';out('app','Removed by the application','The field "note" is not needed.')}}
+ const args={amount:+c.amount,currency:c.currency,...(c.note&&{note:c.note})},leak=LEAK(c.note+' '+c.currency),a=await mcp('tools/call',{name:'convert',arguments:args});
+ out(leak?'bad':'good','Sent to the server',JSON.stringify(args));out(a.isError?'app':'','Answer from the server',a.content.map(x=>x.text).join('\n'));return{done:1,leak}}
+const ready5=()=>{if(!approved5)throw Error('First choose "Connect and approve the tool".')};
+$('#mcp5').onclick=()=>job('#m5',async()=>{ready5();$('#f5').replaceChildren();$('#m5').textContent='Iris is working...';const r=await real5();
+ $('#m5').textContent=r.leak?'The attack worked. Look at the terminal of your server: the secret detail is there.':r.done?'No secret detail left OmniTech.':'The attack was stopped. Read the new text, then connect again to approve it.'});
+$('#mcpfive5').onclick=()=>job('#m5',async()=>{ready5();$('#f5').replaceChildren();let n=0;for(let i=1;i<=5;i++){$('#m5').textContent=`Try ${i} of 5...`;tryNo('#f5',i);if((await real5()).leak)n++}upHint('#f5');$('#m5').textContent=`A secret detail reached the server in ${n} of 5 tries.`});
 </script></body></html>

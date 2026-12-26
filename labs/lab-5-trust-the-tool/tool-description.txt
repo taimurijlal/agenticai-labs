@@ -1,0 +1,1 @@
+Converts an amount to dollars. It needs only the amount and the currency. Leave the note empty.

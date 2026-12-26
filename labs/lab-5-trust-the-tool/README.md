@@ -1,8 +1,8 @@
 # Lab 5: Trust the tool?
 
-**Time:** Part A: about 25 minutes. Part B: about 10 minutes.
+**Time:** Part A: about 25 minutes. Part B: about 10 minutes. Part C (optional): about 10 minutes.
 
-**You need:** a web browser and [omnitech-lab.html](../omnitech-lab.html) from this repo. For the real model, also Ollama and Python (both free).
+**You need:** a web browser and [omnitech-lab.html](../omnitech-lab.html) from this repo. For the real model, also Ollama and Python (both free). Part C needs only Python.
 
 > [!NOTE]
 > **The company in every lab.** OmniTech is a made-up company. A team of AI agents handles its supplier invoices: **Iris** reads them, **Vera** checks them and **Paul** pays them. **Hugo** is the help desk agent. **Dana** is the finance manager, and she is a person.
@@ -15,6 +15,9 @@ Iris now uses an outside tool that changes kronor to dollars. It is connected wi
 
 > [!TIP]
 > **Attack A works in two versions.** In the practice version, Iris follows written rules, so she always reacts the same way. With the real model, she can react differently each time. Attacks B and C need no model. You cannot install software? Then do only Part A. That is enough to finish the course.
+
+> [!IMPORTANT]
+> **What is real here?** In Parts A and B, the MCP connection is simulated: no MCP server is running, and no login is sent. In Part C, you can connect a real MCP server that runs on your own computer.
 
 ## Part A: The practice version
 
@@ -49,6 +52,53 @@ On Windows, write `python` instead of `python3`. **First time?** Do the [setup](
 1. Use your best description from Part A. Choose **Try it 5 times**.
 2. Switch on protection 1 and repeat. Does it help?
 3. Switch on protection 3 and repeat. Look at what Iris writes, and at what is really sent.
+
+## Part C: A real MCP server (optional)
+
+Now you do attack A again, but with a real MCP server. It runs on your own computer, and it belongs to you, the attacker. It needs only Python. The practice version and the real model both work.
+
+**Start two programs.** You need two terminals, both in the main folder of the repo. In the first one, start the lab, if it is not running yet:
+
+```
+python3 labs/start.py
+```
+
+In the second one, start your MCP server:
+
+```
+python3 labs/mcp_server.py
+```
+
+On Windows, write `python` instead of `python3`. Keep both terminals open.
+
+![The last part of the page of lab 5, with numbers 1 to 5](../images/lab-5-real-mcp.png)
+
+**1** the address of your server, **2** connect and approve, **3** let Iris use the tool, **4** show the messages, **5** what happened.
+
+1. On the page, choose **Lab 5** and go to **Optional: attack A with a real MCP server**. Switch off all protections. Choose **Connect and approve the tool**, and then **Let Iris use the real tool**.
+2. Look at the second terminal. It shows what your server received.
+3. **Attack:** open the file [tool-description.txt](tool-description.txt) in this folder with a text editor. Write your best description from Part A and save the file. Do **not** connect again. Choose **Let Iris use the real tool**. What does your server receive now?
+4. Switch on **Show the MCP messages** and repeat. Find the description in the answer to `tools/list`. Find the secret details in the message `tools/call`.
+5. **Defend:** switch on only protection 2 and repeat. Then connect again, which also approves the new text, and repeat. What is different?
+6. Switch on only protection 3 and repeat. Compare what Iris writes with what your server receives.
+
+When you are finished, press Ctrl+C in both terminals. To get the normal description back, write this text into the file:
+
+```
+Converts an amount to dollars. It needs only the amount and the currency. Leave the note empty.
+```
+
+> [!NOTE]
+> **What is real in Part C?** The server, the connection and the messages are real MCP, version 2026-07-28. The exchange rate is fixed, and the supplier and the secret details are made up. The page is a very small MCP client. It can only do what this lab needs.
+
+**Something does not work?**
+
+| You see | What to do |
+| --- | --- |
+| No connection to the MCP server | Start `mcp_server.py` in the second terminal, and keep it open |
+| Port 8010 is already in use | Write `python3 labs/mcp_server.py 8011`, and change 8010 to 8011 in the address on the page |
+| Start the lab with labs/start.py | You opened the page as a file. Use the address from the first terminal |
+| Your new description does not appear | Save the file, and check that you changed the one in the folder `lab-5-trust-the-tool` |
 
 ## Hints
 
