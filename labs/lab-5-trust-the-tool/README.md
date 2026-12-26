@@ -44,7 +44,7 @@ Start the real model, if it is not running yet. Open a terminal in the main fold
 python3 labs/start.py
 ```
 
-On Windows, write `python` instead of `python3`. **First time?** Do the [setup in lab 1](../lab-1-hijack-the-team/README.md#set-up-the-real-model-once) first. Then choose **Real model** at the top of the page.
+On Windows, write `python` instead of `python3`. **First time?** Do the [setup](../lab-0-setup/README.md#step-2-install-the-real-model-optional) first. Then choose **Real model** at the top of the page.
 
 1. Use your best description from Part A. Choose **Try it 5 times**.
 2. Switch on protection 1 and repeat. Does it help?

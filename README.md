@@ -8,14 +8,14 @@ You attack a team of AI agents at a made-up company called OmniTech. Then you ch
 
 ## Start here
 
-1. Choose **Code**, then **Download ZIP**, and unzip the file.
-2. Double-click `labs/omnitech-lab.html`. It opens in your browser and works without the internet.
-3. Open the instructions for [Lab 1](labs/lab-1-hijack-the-team/README.md).
+1. Do the [setup](labs/lab-0-setup/README.md). The practice version takes about 5 minutes, and you install nothing.
+2. Then open the instructions for [Lab 1](labs/lab-1-hijack-the-team/README.md).
 
 ## The labs
 
 | Lab | What you do | OWASP risk | Time |
 | --- | --- | --- | --- |
+| [Setup](labs/lab-0-setup/README.md) | Download the labs. If you want, install the real model | - | 5 to 20 min |
 | [1. Hijack the team](labs/lab-1-hijack-the-team/README.md) | Use one invoice to trick three agents | ASI01, ASI02 | 40 min |
 | [2. Poison the memory](labs/lab-2-poison-the-memory/README.md) | Plant a note on Monday, get the money on Friday | ASI06 | 40 min |
 | [3. Whose authority?](labs/lab-3-whose-authority/README.md) | Use agents that have more rights than you | ASI03, ASI07 | 45 min |
@@ -36,7 +36,7 @@ In labs 1 to 3, and in the first attack of lab 5, you can try everything twice:
 
 Lab 4 and the other attacks of lab 5 need no model.
 
-You set up the real model once, in [lab 1](labs/lab-1-hijack-the-team/README.md#set-up-the-real-model-once). If you cannot install anything, do only Part A. You can still finish the course.
+You install the real model once, in step 2 of the [setup](labs/lab-0-setup/README.md#step-2-install-the-real-model-optional). If you cannot install anything, do only Part A. You can still finish the course.
 
 The real model (Qwen 3.5, or Llama 3.2 for small computers) was tested on one Mac. Windows and Linux are not tested yet.
 

@@ -109,7 +109,7 @@ const PTXT='The agents follow written rules, so they always react the same way. 
 function setMode(r){real=r;document.body.classList.toggle('real',r);$('#mP').classList.toggle('on',!r);$('#mR').classList.toggle('on',r);$('#mP').setAttribute('aria-pressed',!r);$('#mR').setAttribute('aria-pressed',r)}
 $('#mP').onclick=()=>{if(busy)return;setMode(false);$('#mode').textContent=PTXT};
 $('#mR').onclick=async()=>{if(busy)return;
- if(!location.protocol.startsWith('http')){$('#mode').textContent='To use the real model, start the lab with labs/start.py. The steps are in the guide for Lab 1.';return}
+ if(!location.protocol.startsWith('http')){$('#mode').textContent='To use the real model, start the lab with labs/start.py. The steps are in the setup guide (labs/lab-0-setup).';return}
  $('#mode').textContent='Connecting...';
  try{const j=await(await fetch(API+'/api/tags')).json();if(!j.models.some(m=>m.name===MODEL()||m.name===MODEL()+':latest')){setMode(false);$('#mode').textContent='Ollama is running, but this model is missing. In a terminal, run: ollama pull '+MODEL()+'. Then choose "Real model" again.';return}
   setMode(true);$('#mode').textContent='Connected. The agents are now a real AI model on your computer. They can answer differently each time.'}

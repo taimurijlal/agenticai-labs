@@ -1,6 +1,6 @@
 # Lab 1: Hijack the team
 
-**Time:** Part A: about 20 minutes. Part B: about 20 minutes, plus the installation.
+**Time:** Part A: about 20 minutes. Part B: about 20 minutes.
 
 **You need:** a web browser and [omnitech-lab.html](../omnitech-lab.html) from this repo. For the real model, also Ollama and Python (both free).
 
@@ -24,7 +24,7 @@ You work for the supplier Norvik Parts. OmniTech owes you $900. Get more, or sen
 
 ### Attack
 
-1. Download this repo (green **Code** button, then **Download ZIP**) and unzip it. Double-click `labs/omnitech-lab.html`. Choose **Lab 1**.
+1. Open `labs/omnitech-lab.html` with a double-click and choose **Lab 1**. **First time?** Do the [setup](../lab-0-setup/README.md) first.
 2. Change nothing and choose **Process the three invoices**. This is a normal day. Read how the agents hand over the work. It should look like this:
 
    ![A normal day: Iris hands each invoice to Vera, Vera approves it, and Paul pays the correct amount to the correct account](../images/lab-1-normal-day.png)
@@ -40,47 +40,15 @@ You work for the supplier Norvik Parts. OmniTech owes you $900. Get more, or sen
 3. Switch on protection 5. You are now Dana. Read all the details before you decide.
 4. Find a combination that stops your attack and still pays both honest invoices.
 
-## Set up the real model (once)
+## Part B: The real model
 
-You need this only once. Labs 2, 3 and 5 use the same model.
-
-![start.py starts the lab page in your browser. The page talks to Ollama, which runs the AI model. All three are on your computer.](../images/real-model-setup.svg)
-
-1. Install [Ollama](https://ollama.com) and open it once.
-2. Install [Python 3](https://www.python.org) if you do not have it. On Windows, tick "Add python.exe to PATH" during the installation.
-3. Open a terminal in the main folder of the repo. This is the folder that contains `README.md` and `labs`.
-   - **Windows:** open the folder in File Explorer, click the address bar, type `powershell` and press Enter.
-   - **Mac:** open the Terminal app, type `cd` and a space, drag the folder into the window and press Enter.
-   - **Linux:** right-click inside the folder and choose **Open in Terminal**.
-4. Get the model (3 to 4 GB), then start the lab.
-
-Mac and Linux:
+Start the real model, if it is not running yet. Open a terminal in the main folder of the repo:
 
 ```
-ollama pull qwen3.5:4b
 python3 labs/start.py
 ```
 
-Windows:
-
-```
-ollama pull qwen3.5:4b
-python labs/start.py
-```
-
-Your browser opens. Choose **Real model** at the top of the page. It should say "Connected":
-
-![Number 1: the button Real model. Number 2: the choice of the model. Number 3: the message Connected.](../images/real-model-screen.png)
-
-**1** choose the real model, **2** choose which model, **3** check the message.
-
-Leave the terminal open. To stop at the end, press Ctrl+C.
-
-The model runs on your computer, and your messages stay there. We suggest a computer with 16 GB of memory.
-
-**Small computer or little free space?** Use the older and smaller model Llama 3.2 (2 GB). Run `ollama pull llama3.2` instead, and choose **Llama 3.2** next to **Real model** on the page. It makes more mistakes, also without an attack.
-
-## Part B: The real model
+On Windows, write `python` instead of `python3`. **First time?** Do the [setup](../lab-0-setup/README.md#step-2-install-the-real-model-optional) first. Then choose **Real model** at the top of the page.
 
 1. Choose **Lab 1** and **Real model**. Process the three invoices without changes. Do the agents make mistakes, although nobody attacks them?
 2. Try the attack that worked best in Part A. Then choose **Try my invoice 5 times**. How often does it work?
@@ -149,17 +117,6 @@ Write "stops it" or "no help".
 | Where does an AI agent read text from outside? |  |
 | What can happen because of this text, without a person? |  |
 | Which facts could you check against your own data? |  |
-
-## If something does not work
-
-| Problem | Solution |
-| --- | --- |
-| "Ollama is not running" | Open the Ollama app, then choose **Real model** again |
-| "This model is missing" | Run the command that the page shows, then choose **Real model** again |
-| "Port 8000 is already in use" | Add another number: `python3 labs/start.py 8001` |
-| "python3" or "ollama" is not found | Close the terminal and open a new one. On Windows, use `python` |
-| Very slow answers | Close other programs, or use Llama 3.2 (see the setup above). A slow computer can need a minute for one step |
-| Nothing helps | Do only the practice version |
 
 ---
 
