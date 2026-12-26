@@ -1,4 +1,4 @@
-"""Start the lab with a real AI model (Part B of labs 1, 2, 3 and 5).
+"""Start the lab with a real AI model (for the real model parts of all labs).
 
 Run this in the main folder of the repo (on Windows, write python instead of python3):
 

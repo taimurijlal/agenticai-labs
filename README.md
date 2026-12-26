@@ -19,7 +19,7 @@ You attack a team of AI agents at a made-up company called OmniTech. Then you ch
 | [1. Hijack the team](labs/lab-1-hijack-the-team/README.md) | Use one invoice to trick three agents | ASI01, ASI02 | 40 min |
 | [2. Poison the memory](labs/lab-2-poison-the-memory/README.md) | Plant a note on Monday, get the money on Friday | ASI06 | 40 min |
 | [3. Whose authority?](labs/lab-3-whose-authority/README.md) | Use agents that have more rights than you | ASI03, ASI07 | 45 min |
-| [4. Stop the runaway](labs/lab-4-stop-the-runaway/README.md) | Stop a mistake that spreads, and find its cause | ASI08 | 30 min |
+| [4. Stop the runaway](labs/lab-4-stop-the-runaway/README.md) | Stop a mistake that spreads, and find its cause | ASI08 | 30 to 40 min |
 | [5. Trust the tool?](labs/lab-5-trust-the-tool/README.md) | Attack an outside tool that is connected with MCP | ASI03, ASI04 | 35 min |
 | [Capstone](labs/capstone/README.md) | Go or no-go? Report to management on one page | All | 60 min |
 
@@ -29,14 +29,14 @@ Write your answers in the [lab workbook](labs/lab-workbook.docx).
 
 ## Practice version and real model
 
-In labs 1 to 3, and in the first attack of lab 5, you can try everything twice:
+Every lab has two parts:
 
-- **Part A, the practice version:** the agents follow written rules and always react the same way. It runs in your browser, with nothing to install.
-- **Part B, the real model:** the agents are a real AI model that runs on your own computer. They are less predictable, and their mistakes are real.
+- **The practice version:** the agents follow written rules and always react the same way. It runs in your browser, with nothing to install.
+- **The real model:** the agents are a real AI model that runs on your own computer. They are less predictable, and their mistakes are real.
 
-Lab 4 and the other attacks of lab 5 need no model.
+In lab 4, the batch of invoices always follows fixed rules, so that you can compare your results. The real model answers two extra questions there. In lab 5, only the first attack uses the real model.
 
-You install the real model once, in step 2 of the [setup](labs/lab-0-setup/README.md#step-2-install-the-real-model-optional). If you cannot install anything, do only Part A. You can still finish the course.
+You install the real model once, in step 2 of the [setup](labs/lab-0-setup/README.md#step-2-install-the-real-model-optional). If you cannot install anything, do only the practice version. You can still finish the course.
 
 The real model (Qwen 3.5, or Llama 3.2 for small computers) was tested on one Mac. Windows and Linux are not tested yet.
 

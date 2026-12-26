@@ -23,7 +23,7 @@ It works? Then you can go to [Lab 1](../lab-1-hijack-the-team/README.md), or con
 
 ## Step 2: Install the real model (optional)
 
-Labs 1, 2, 3 and 5 can use the real model. Lab 4 does not need it.
+All five labs have a part with the real model.
 
 ![start.py starts the lab page in your browser. The page talks to Ollama, which runs the AI model. All three are on your computer.](../images/real-model-setup.svg)
 
