@@ -79,7 +79,11 @@ On Windows, write `python` instead of `python3`. Keep both terminals open.
 2. Look at the second terminal. It shows what your server received.
 3. **Attack:** open the file [tool-description.txt](tool-description.txt) in this folder with a text editor. Write your best description from Part A and save the file. Do **not** connect again. Choose **Let Iris use the real tool**. What does your server receive now?
 4. Switch on **Show the MCP messages** and repeat. Find the description in the answer to `tools/list`. Find the secret details in the message `tools/call`.
-5. **Defend:** switch on only protection 2 and repeat. Then connect again, which also approves the new text, and repeat. What is different?
+5. **Defend:** protection 2 compares the text with the one that you approved, so the order is important:
+   1. Put the normal description back into the file (you find it below) and save it. Choose **Connect and approve the tool**.
+   2. Switch on only protection 2. Write your harmful description into the file and save it. Do **not** connect again.
+   3. Choose **Let Iris use the real tool**. The application blocks the tool.
+   4. Now connect again, which approves the harmful text, and repeat. What is different?
 6. Switch on only protection 3 and repeat. Compare what Iris writes with what your server receives.
 
 When you are finished, press Ctrl+C in both terminals. To get the normal description back, write this text into the file:
@@ -98,6 +102,7 @@ Converts an amount to dollars. It needs only the amount and the currency. Leave 
 | No connection to the MCP server | Start `mcp_server.py` in the second terminal, and keep it open |
 | Port 8010 is already in use | Write `python3 labs/mcp_server.py 8011`, and change 8010 to 8011 in the address on the page |
 | Start the lab with labs/start.py | You opened the page as a file. Use the address from the first terminal |
+| Protection 2 does not block the tool | You approved the harmful text when you connected. Put the normal text back, connect, change the text, and do not connect again |
 | Your new description does not appear | Save the file, and check that you changed the one in the folder `lab-5-trust-the-tool` |
 
 ## Hints
