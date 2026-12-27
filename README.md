@@ -1,6 +1,6 @@
 # Agentic AI labs
 
-Companion repo for the **Agentic AI - Risk and Cybersecurity Masterclass** by Taimur Ijlal.
+Companion repo for the **[Agentic AI - Risk and Cybersecurity Masterclass](https://www.udemy.com/course/agentic-ai-risk-and-cybersecurity-masterclass-2025/?referralCode=E58AF5EC90F6DD5DAE27)** by Taimur Ijlal.
 
 You attack a team of AI agents at a made-up company called OmniTech. Then you change sides and protect it. At the end, you tell management if the agents may work alone.
 
